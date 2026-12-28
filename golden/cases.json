@@ -1,0 +1,233 @@
+[
+  {
+    "id": "01_neutral_gray_18__passthrough",
+    "input": "01_neutral_gray_18.tif",
+    "output": "01_neutral_gray_18__passthrough.tif",
+    "edit": {
+      "filmDisabled": true
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "01_neutral_gray_18__gold200_vintage",
+    "input": "01_neutral_gray_18.tif",
+    "output": "01_neutral_gray_18__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "01_neutral_gray_18__portra400_documentary",
+    "input": "01_neutral_gray_18.tif",
+    "output": "01_neutral_gray_18__portra400_documentary.tif",
+    "edit": {
+      "recipeId": "portra400_documentary"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "02_gray_steps_11__gold200_vintage",
+    "input": "02_gray_steps_11.tif",
+    "output": "02_gray_steps_11__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "02_gray_steps_11__acros100ii_bw",
+    "input": "02_gray_steps_11.tif",
+    "output": "02_gray_steps_11__acros100ii_bw.tif",
+    "edit": {
+      "recipeId": "acros100ii_bw"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "03_ramp_512_16bit__passthrough",
+    "input": "03_ramp_512_16bit.tif",
+    "output": "03_ramp_512_16bit__passthrough.tif",
+    "edit": {
+      "filmDisabled": true
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "03_ramp_512_16bit__gold200_vintage",
+    "input": "03_ramp_512_16bit.tif",
+    "output": "03_ramp_512_16bit__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "04_gamut_patches__passthrough",
+    "input": "04_gamut_patches.tif",
+    "output": "04_gamut_patches__passthrough.tif",
+    "edit": {
+      "filmDisabled": true
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "04_gamut_patches__gold200_vintage",
+    "input": "04_gamut_patches.tif",
+    "output": "04_gamut_patches__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "04_gamut_patches__velvia50_slide",
+    "input": "04_gamut_patches.tif",
+    "output": "04_gamut_patches__velvia50_slide.tif",
+    "edit": {
+      "recipeId": "velvia50_slide"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "05_skin_tones__gold200_vintage",
+    "input": "05_skin_tones.tif",
+    "output": "05_skin_tones__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "05_skin_tones__portra400_documentary",
+    "input": "05_skin_tones.tif",
+    "output": "05_skin_tones__portra400_documentary.tif",
+    "edit": {
+      "recipeId": "portra400_documentary"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "06_point_light__gold200_vintage",
+    "input": "06_point_light.tif",
+    "output": "06_point_light__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "06_point_light__cinestill800t_cinema",
+    "input": "06_point_light.tif",
+    "output": "06_point_light__cinestill800t_cinema.tif",
+    "edit": {
+      "recipeId": "cinestill800t_cinema"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "07_flat_dark_mid__gold200_vintage",
+    "input": "07_flat_dark_mid.tif",
+    "output": "07_flat_dark_mid__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "07_flat_dark_mid__acros100ii_bw",
+    "input": "07_flat_dark_mid.tif",
+    "output": "07_flat_dark_mid__acros100ii_bw.tif",
+    "edit": {
+      "recipeId": "acros100ii_bw"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "08_highlight_rolloff__gold200_vintage",
+    "input": "08_highlight_rolloff.tif",
+    "output": "08_highlight_rolloff__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "08_highlight_rolloff__portra400_documentary",
+    "input": "08_highlight_rolloff.tif",
+    "output": "08_highlight_rolloff__portra400_documentary.tif",
+    "edit": {
+      "recipeId": "portra400_documentary"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "09_synthetic_scene__gold200_vintage",
+    "input": "09_synthetic_scene.tif",
+    "output": "09_synthetic_scene__gold200_vintage.tif",
+    "edit": {
+      "recipeId": "gold200_vintage"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "09_synthetic_scene__portra400_documentary",
+    "input": "09_synthetic_scene.tif",
+    "output": "09_synthetic_scene__portra400_documentary.tif",
+    "edit": {
+      "recipeId": "portra400_documentary"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  },
+  {
+    "id": "09_synthetic_scene__acros100ii_bw",
+    "input": "09_synthetic_scene.tif",
+    "output": "09_synthetic_scene__acros100ii_bw.tif",
+    "edit": {
+      "recipeId": "acros100ii_bw"
+    },
+    "exportOptions": {
+      "colorSpace": "displayP3"
+    }
+  }
+]

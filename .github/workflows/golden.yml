@@ -1,0 +1,72 @@
+# P0 Golden Master generation on Apple Silicon.
+# COST NOTICE:
+#   - Public repository: GitHub-hosted macOS runner is FREE (no Actions minutes billed).
+#   - Private repository: macOS runners bill at the macOS per-minute rate and consume
+#     GitHub Actions credits. DO NOT dispatch on a private repo without explicit user approval.
+# This workflow is workflow_dispatch only: it never runs automatically.
+name: P0 Golden Master (macOS Apple Silicon)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_credits:
+        description: "Type YES to confirm GitHub Actions credit usage if this repo is private"
+        required: true
+        default: "NO"
+
+jobs:
+  golden:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Guard private-repo credit usage
+        if: ${{ inputs.confirm_credits != 'YES' }}
+        run: |
+          if [ "${{ github.event.repository.private }}" = "true" ]; then
+            echo "Refusing to run on a private repo without explicit credit confirmation." >&2
+            exit 1
+          fi
+          echo "Public repo: macOS runner is free; proceeding."
+
+      - name: Checkout koma-win (golden inputs and drivers)
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned upstream Koma 1.3.1
+        uses: actions/checkout@v4
+        with:
+          repository: Filtain/Koma
+          ref: d1d58301629a5cecfb31eb965d0c760af4895dd3
+          path: upstream
+
+      - name: Verify upstream commit
+        working-directory: upstream
+        run: git rev-parse HEAD
+
+      - name: Platform CMS unit tests (cross-check)
+        working-directory: upstream
+        run: |
+          cmake -S platform -B platform/build -DCMAKE_CXX_FLAGS="-include algorithm"
+          cmake --build platform/build
+          ctest --test-dir platform/build --output-on-failure
+
+      - name: Fetch pinned assets (LibRaw + CoreML sky model)
+        working-directory: upstream
+        run: bash app/scripts/fetch_assets.sh
+
+      - name: Build original Koma.app
+        working-directory: upstream
+        run: bash app/scripts/build.sh build/golden.app
+
+      - name: Render golden cases
+        run: |
+          python3 tools/run_golden_export.py \
+            --binary "$GITHUB_WORKSPACE/upstream/build/golden.app/Contents/MacOS/Koma" \
+            --out "$GITHUB_WORKSPACE/golden/macos" \
+            --report "$GITHUB_WORKSPACE/golden/macos/report_macos.json"
+
+      - name: Upload golden artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: koma-golden-v1-macos
+          path: golden/macos/
+          if-no-files-found: error
