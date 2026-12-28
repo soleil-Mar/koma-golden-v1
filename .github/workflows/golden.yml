@@ -13,10 +13,14 @@ on:
         description: "Type YES to confirm GitHub Actions credit usage if this repo is private"
         required: true
         default: "NO"
+      runner_label:
+        description: "macOS runner label"
+        required: false
+        default: "macos-latest"
 
 jobs:
   golden:
-    runs-on: macos-14
+    runs-on: ${{ inputs.runner_label || 'macos-latest' }}
     timeout-minutes: 45
     steps:
       - name: Guard private-repo credit usage
@@ -31,36 +35,23 @@ jobs:
       - name: Checkout koma-win (golden inputs and drivers)
         uses: actions/checkout@v4
 
-      - name: Checkout pinned upstream Koma 1.3.1
-        uses: actions/checkout@v4
-        with:
-          repository: Filtain/Koma
-          ref: d1d58301629a5cecfb31eb965d0c760af4895dd3
-          path: upstream
-
-      - name: Verify upstream commit
-        working-directory: upstream
-        run: git rev-parse HEAD
-
-      - name: Platform CMS unit tests (cross-check)
-        working-directory: upstream
+      - name: Download pinned official Koma 1.3.1 (macOS arm64)
         run: |
-          cmake -S platform -B platform/build -DCMAKE_CXX_FLAGS="-include algorithm"
-          cmake --build platform/build
-          ctest --test-dir platform/build --output-on-failure
-
-      - name: Fetch pinned assets (LibRaw + CoreML sky model)
-        working-directory: upstream
-        run: bash app/scripts/fetch_assets.sh
-
-      - name: Build original Koma.app
-        working-directory: upstream
-        run: bash app/scripts/build.sh build/golden.app
+          curl -fSL --retry 3 --max-time 900 \
+            "https://github.com/Filtain/Koma/releases/download/v1.3.1/Koma-1.3.1-macOS-arm64.zip" \
+            -o Koma-1.3.1-macOS-arm64.zip
+          echo "78106e61966505abf8a600384aa019052b9b669a8274879c4ff8e449618be7e3  Koma-1.3.1-macOS-arm64.zip" | shasum -a 256 -c -
+          unzip -q Koma-1.3.1-macOS-arm64.zip -d koma_app
+          BIN="$(find koma_app -type f -path '*/Contents/MacOS/Koma' | head -1)"
+          test -n "$BIN" || { echo "Koma binary not found in zip" >&2; exit 1; }
+          echo "FOUND_BIN=$BIN"
+          echo "$BIN" > koma_bin_path.txt
 
       - name: Render golden cases
         run: |
+          BIN="$(cat koma_bin_path.txt)"
           python3 tools/run_golden_export.py \
-            --binary "$GITHUB_WORKSPACE/upstream/build/golden.app/Contents/MacOS/Koma" \
+            --binary "$BIN" \
             --out "$GITHUB_WORKSPACE/golden/macos" \
             --report "$GITHUB_WORKSPACE/golden/macos/report_macos.json"
 
